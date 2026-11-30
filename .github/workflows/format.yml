@@ -10,9 +10,13 @@ jobs:
   check-rs-format:
     name: Check Formatting (Rust)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
           toolchain: nightly
           components: rustfmt
@@ -22,9 +26,13 @@ jobs:
   check-prettier-format:
     name: Check Formatting (Prettier)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - name: Check formatting with Prettier
-        uses: actionsx/prettier@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          args: -c .
+          persist-credentials: false
+      - name: Check formatting with Prettier
+        run: |
+          npm i -g prettier@v3.10.1
+          prettier -c .
